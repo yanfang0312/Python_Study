@@ -101,18 +101,18 @@ class Person:
 
     def get_average_age(self):
         """获取平均寿命"""
-        return Person.average_age
+        return Person.average_age #把return从self改成class中的Person名字
 
     def set_average_age(self, age):
         """修改平均寿命"""
-        Person.average_age = age
+        Person.average_age = age #把self改成class中的Person名字
 
 person = Person()
 person.set_average_age(70)
 print(person.get_average_age()) #输出70
 
 person2 = Person()
-print(person2.get_average_age()) #也输出70，但类名变化所有都要修改，可维护性不好
+print(person2.get_average_age()) #也输出70，但类名Person变化所有都要修改，可维护性不好
 
 #正确方法：
 class Person:
@@ -150,7 +150,7 @@ print(person3.average_age)
 # 对比维度    静态方法（@staticmethod ） 类方法（@classmethod ）   实例方法
 # 第一个参数   无（不用 self /cls）      cls（代表类）             self（代表实例）
 # 装饰器      需要 @staticmethod       需要 @classmethod       不需要
-# 访问属性    只能访问类属性（不推荐）     只能访问类属性（通过cls）   也能访问实例属性（通过self），也能访问类属性（不建议）
+# 访问属性    只能访问类属性（不推荐）     只能访问类属性（通过cls）   访问实例属性（通过self），也能访问类属性（不建议）
 # 调用方式    类名.方法名（）（推荐）、    类名.方法名（）（推荐）、   对象.方法名（必须创建对象）
 #            对象.方法名（）            对象.方法名（）
 # 核心用途    独立工具功能（如计算、验证）  操作类属性、工厂方法       操作实例属性、实例相关功能
