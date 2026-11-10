@@ -28,7 +28,7 @@ f.close() # 关闭文件
 # 用 with 语句打开文件，代码块执行完后会自动关闭文件，不用手动写close（），避免遗漏。
 
 with open("test.txt", "r", encoding="utf-8") as f:
-    # 读写操作
+    # (读写操作)
     print(f.encoding) # 输出test.txt的编码格式
 
 print(f.closed)  # 检测文件的关闭状态->True代表已关闭
