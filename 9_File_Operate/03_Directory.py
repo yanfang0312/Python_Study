@@ -18,8 +18,8 @@ import os #导入os模块
 
 # 示例：
 os.rename('test.txt', 'test.txt')
-os.rename('test.txt', '/Users/fangyan/PycharmProjects/PythonStudy/9_File_Operate/test2.txt')
-os.rename('/Users/fangyan/PycharmProjects/PythonStudy/9_File_Operate/test.txt', '/Users/fangyan/PycharmProjects/PythonStudy/9_File_Operate/test2.txt')
+os.rename('test.txt', '/9_File_Operate/test.txt')
+os.rename('/Users/fangyan/PycharmProjects/PythonStudy/9_File_Operate/test.txt', '/9_File_Operate/test.txt')
 
 # 避坑注意：
 #  · 源路径必须存在，否则报错 FileNotFoundError（文件 /目录不存在）；
@@ -32,7 +32,7 @@ os.rename('/Users/fangyan/PycharmProjects/PythonStudy/9_File_Operate/test.txt', 
 # 核心功能：删除指定路径的文件（只能删文件，不能删目录）。
 # 基本语法：os.remove（文件路径）
 
-# 示例1：删除当前日录的“test3.txt"文件
+# 示例1：删除当前日录的“image2.JPG"文件
 os.remove('image2.JPG')
 # 示例2：删除指定目录的文件（绝对路径）
 os.remove('/Users/fangyan/PycharmProjects/PythonStudy/9_File_Operate/image2.JPG')
@@ -56,7 +56,7 @@ os.mkdir('/Users/fangyan/PycharmProjects/PythonStudy/9_File_Operate/fy')
 
 # 避坑注意：
 #  · 目录不能已存在，否则报错 FileExistsError（文件已存在）；
-#  · 父目录必须存在（比如要创建 E：\alb，必须先有 E：\a 目录，否则报错）。
+#  · 父目录必须存在（比如要创建 E：\a\b，必须先有 E：\a 目录，否则报错）。
 
 
 
@@ -91,24 +91,35 @@ print('当前工作目录：', current_dir)
 # 示例1：查看当前日录的所有内容
 current_files = os.listdir()
 print('当前目录内容：', current_files)
-# 输出示例：［'test.txt'，'test2.txt'］
+# 输出示例：［'test.txt'，'test.txt'］
 
 # 示例2：查看指定目录的内容（绝对路径）
 user_files = os.listdir('/Users/fangyan/PycharmProjects/PythonStudy/8_Object-Oriented')
-print('user_files内容：','/Users')
+print('user_files内容：', user_files)
 
 
 
 # 4.路径检验：判断文件/目录是否存在
 # 4.1.检验路径是否存在： os.path.exists()
 # 核心功能：判断指定路径（文件或目录）是否存在，返回 True（存在）或 False（不存在）。
+import os
+print(os.path.exists('test.txt'))
+print(os.path.exists('fy'))
+print(os.path.exists('/Users/fangyan'))
 
 # 4.2. 检验是否为文件： os.path.isfile()
 # 核心功能：判断路径是否存在，且是一个文件（返回 True / False）。
+import os
+print(os.path.isfile('01_file_ operate.py')) # 路径存在且为文件 True
+print(os.path.isfile('test.txt')) # 路径不存在 False
+print(os.path.isfile('9_File_Operate')) #路径存在但不是文件 False
 
 # 4.3.检验是否为目录： os.path.isdir()
 # 核心功能：判断路径是否存在，且是一个目录（返回 True / False）。
-
+import os
+print(os.path.isdir('/Users/fangyan/PycharmProjects/PythonStudy/8_Object-Oriented')) # 路径存在且为目录 True
+print(os.path.isdir('01_file_ operate.py')) # 路径存在但为文件 False
+print(os.path.isdir('haha')) # 路径不存在
 
 
 # 5. 实战组合：安全操作示例 结合路径检验，避免报错（比如删除前先判断是否存在）：
@@ -134,18 +145,16 @@ else:
 核心总结：
 1. 所有操作需先导入os 模块（import os）
 2. 文件操作：
-。重命名 / 移动：os.rename（源路径，目标路径）（同磁盘可用）； 
+。重命名 / 移动：os.rename（源路径，目标路径）（同磁盘可用）；
 。删除文件：os.remove（文件路径）（只能删文件，谨慎！）。
 3. 目录操作：
-。创建目录：os.mkdir（目录路径）（不能已存在）； 
-。删除目录：os.rmdir（目录路径）（只能删空目录，谨慎！）； 
-。查看当前目录：os.getcwd()（返回绝对路径）； 
+。创建目录：os.mkdir（目录路径）（不能已存在）；
+。删除目录：os.rmdir（目录路径）（只能删空目录，谨慎！）；
+。查看当前目录：os.getcwd()（返回绝对路径）；
 。查看目录内容：os.listdir（目录路径）（返回文件/目录列表）。
 4． 路径检验（避免报错）：
-。路径是否存在：os.path.exists（路径）； 
-。是否为文件：os.path.isfile（路径）； 
+。路径是否存在：os.path.exists（路径）；
+。是否为文件：os.path.isfile（路径）；
 。是否为目录：os.path.isdir（路径）。
 5.关键提醒：删除操作不可逆，建议先判断路径存在性再操作。
 '''
-
-

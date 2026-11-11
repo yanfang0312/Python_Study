@@ -13,7 +13,7 @@
 # with open ( 'D：\\tools\\name \\yan.txt') as f：
 # print(f.read())
 
-with open('/Users/fangyan/PycharmProjects/PythonStudy/9_File_Operate/02test.txt') as f:
+with open('/Users/fangyan/PycharmProjects/PythonStudy/9_File_Operate/test.txt') as f:
     print(f.read())
 
 # 优点
@@ -39,18 +39,18 @@ with open('/Users/fangyan/PycharmProjects/PythonStudy/9_File_Operate/02test.txt'
 # 项目目录结构（重点看层级）：
 # 1 PythonStudy # 上一级目录
 #       2 PythonBase # 当前工作目录（脚本在这里）
-#         ----- 3 test1.txt #当前目录的文件
-#       4 test2.txt # 上一级目录的文件
+#         ----- 3 testa.txt #当前目录的文件
+#       4 testb.txt # 上一级目录的文件
 
 # 对应相对路径写法：
-# 访问当前目录的test1.txt（3种写法都可以）
-# f1 = open（'test1.txt'，'r'，encoding='utf-8'）
-# f1 = open（r'.\test1.txt'，'r'，encoding='utf-8'） # 代表当前目录
-# f1 = open（'.\\test1.txt'，'r'，encoding='utf-8'）
+# 访问当前目录的testa.txt（3种写法都可以）
+f1 = open('testa.txt','r',encoding='utf-8')
+f1 = open(r'.\testa.txt','r',encoding='utf-8') # 代表当前目录
+f1 = open('.\\testa.txt','r',encoding='utf-8')
 
-# 访问上一级目录的test2.txt（必须用..）
-# f2 = open（'..\\test2.txt'，'r'，encoding='utf-8'）
-# f2 = open（r'..\test2.txt'，'r'，encoding='utf-8'） # 加r前缀更简洁
+# 访问上一级目录的testb.txt（必须用..）
+f2 = open(r'..\testb.txt','r',encoding='utf-8') # 加r前缀更简洁
+f2 = open('..\\testb.txt','r',encoding='utf-8')
 
 # 优点
 # 路径简洁，写起来方便

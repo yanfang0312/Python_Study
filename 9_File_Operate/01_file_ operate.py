@@ -95,11 +95,11 @@ for line in lines: # 遍历列表，打印每行
 #  · 二进制文件：内容必须是字节串（bytes 类型）
 # 示例1：文本文件写入（覆盖/追加）
 # 只写模式（w）：文件不存在则创建，存在则覆盖原有内容
-with open('test2.txt', 'w') as f:
+with open('test.txt', 'w') as f:
     print(f.encoding) #输出编码格式
     f.write('\nfangyan2')
 # 追加模式（a）：文件不存在则创建，存在则新内容会加在文件末尾，不会覆盖旧内容
-with open('test3.txt', 'a') as f: #只能写，不能读
+with open('test2.txt', 'a') as f: #只能写，不能读
     print(f.encoding) #输出编码格式
     f.write('nihao')
     f.read()
