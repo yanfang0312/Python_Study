@@ -18,6 +18,7 @@ def play():
 
         #输入类型检测：必须是整数
         try:
+            count += 1
             x = int(user_input)
         except ValueError:
             print('您输入的类型有误，请重新输入')
@@ -30,13 +31,10 @@ def play():
 
         #判断大小，并计猜测数
         if a > x:
-            count += 1
             print('您猜小了')
         elif a < x:
-            count += 1
             print('您猜大了')
         else:
-            count += 1
             print(f'猜对了，您一共猜了{count}次')
             break
 

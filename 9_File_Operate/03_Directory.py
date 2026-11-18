@@ -135,7 +135,7 @@ else:
 
 # 示例：安全创建目录
 dir_path = 'new_dir'
-if not os.path.exists(dir_path):     # 先判断不存在
+if not os.path.exists(dir_path):     # 先判断目录存不存在
     os.mkdir(dir_path)
     print(f'目录｛dir_path｝创建成功！')
 else:

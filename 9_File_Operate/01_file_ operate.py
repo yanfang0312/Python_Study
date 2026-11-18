@@ -102,7 +102,7 @@ with open('test.txt', 'w') as f:
 with open('test2.txt', 'a') as f: #只能写，不能读
     print(f.encoding) #输出编码格式
     f.write('nihao')
-    f.read()
+    f.read() #会报错这里，因为是'a',只写不能读
 
 # 示例2：二进制文件写入（如备份图片）
 # 先读取文件
