@@ -5,7 +5,6 @@
 # Python 内置 re 模块（不用安装），所有正则操作都通过这个模块实现，第一步必须导入：
 
 import re #导入正则表达式模块
-from traceback import print_tb
 
 # 语法格式：
 # 1.定义正则规则（pattern）

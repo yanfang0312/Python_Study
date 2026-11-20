@@ -184,7 +184,7 @@ def decorator2(func):
     return inner
 
 @decorator2
-@decorator1 #先执行1，再执行2
+@decorator1 #先执行1，再执行2，离函数最近的装饰器先执行
 def say_hallo():
     return 'hallo'
 

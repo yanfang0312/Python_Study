@@ -22,7 +22,7 @@ print(isinstance(range(10), Iterable))   #True
 print(isinstance(123, Iterable))   #False
 
 # 1.4. 可迭代对象的核心条件
-# 一个对象要能被 for循环遍历，必须满足：
+# 一个对象要能被 for 循环遍历，必须满足：
 # 1.实现了__iter__方法（这是 Python的“魔法方法”，不用手动写，内置可迭代对象都自带）；
 # 2.__iter__方法会返回一个“迭代器”（后面重点讲）。
 
@@ -42,11 +42,10 @@ li = [1,2,3]
 #     print(i)
 
 # 通过iter(可迭代对象)获取对应的迭代器
-print(iter(li))
+# print(iter(li)) # <list_iterator object at 0x100b65450>
 li_iter = iter(li)
 
 # 通过 next（迭代器）逐个获取元素
-print(next(li_iter))
 print(next(li_iter))
 print(next(li_iter))
 print(next(li_iter))
@@ -94,8 +93,8 @@ my_iter = MyIterator()
 for i in my_iter:
     print (i)
 
-# print(next(my_iter))
-# print(next(my_iter))
+print(next(my_iter))
+print(next(my_iter))
 # 迭代器是一次性的，再次遍历无结果
 for i in my_iter:
     print (i)
@@ -104,7 +103,7 @@ for i in my_iter:
 
 # 3.生成器：特殊的迭代器（内存优化神器）
 # 3.1. 什么是生成器？
-# 生成器是“自带迭代器功能的特殊函数/表达式”，本质是迭代器，但比手动写迭代器简单 10倍！
+# 生成器是“自带迭代器功能的特殊函数/表达式”，本质是迭代器，但比手动写迭代器简单10倍！
 # 它的核心是“惰性计算”——不用提前生成所有数据，用到的时候才生成，用完就释放，极大节省内存。
 # 生活案例：面包店不一次性烤1000个面包（占仓库），而是顾婆来一个烤一个（按需生成），这就是生成器的思路。
 
@@ -191,17 +190,17 @@ def fruit_generator():
 # 调用生成器函数（不执行函数体），生成生成器对象
 gen = fruit_generator()
 print(gen, type(gen))
-#<generator object fruit_generator at 0x102d5aec0> <class 'generator'>
+# <generator object fruit_generator at 0x102d5aec0> <class 'generator'>
 
-# # 如何取值？
-# # 通过next()
-# # 第一次调用 next（），执行到第一个 yield
-# print(next(gen))
-# # 第二次调用 next（），从暂停处继续，执行到第二个 yield
-# print(next(gen))
-# print(next(gen))
-# # 第四次调用 next（），没有下一个yield，抛出异常 StopIteration
-# print(next(gen))
+# 如何取值？
+# 通过next()
+# 第一次调用 next（），执行到第一个 yield
+print(next(gen))
+# 第二次调用 next（），从暂停处继续，执行到第二个 yield
+print(next(gen))
+print(next(gen))
+# 第四次调用 next（），没有下一个yield，抛出异常 StopIteration
+print(next(gen))
 
 # 使用for循环遍历生成器（触发函数体执行，自动处理异常）
 for i in gen:

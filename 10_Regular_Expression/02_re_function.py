@@ -35,7 +35,7 @@ print(res.group())  #只返回一个th，不符合返回None，和match一样，
 # re.findall(pattern, string, flags=0)
 
 import re
-res = re.findall(r'\w{3}', 'python222 i3s good ')
+res = re.findall(r'\w{3}', 'python222 is good ')
 print(res) #['pyt', 'hon', '222', 'i3s', 'goo']
 res = re.findall(r'\d', 'python is good ')
 print(res) #[]没找到返回空列表
