@@ -154,7 +154,6 @@ print(obj1.__module__)
 print(s1.__module__)
 
 # 学生类，存储学生姓名和年龄信息
-# 学生类，存储学生姓名和年龄信息
 # __main__
 # <class '__main__.Student'>
 # {'name': 'fy', 'age': 18}

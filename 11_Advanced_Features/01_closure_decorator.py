@@ -50,7 +50,7 @@ def outer(base_num):
     return inner
 
 # 调用外层函数并接收返回值（内层函数的引用）
-add = outer(10)
+add = outer(10) # === inner
 
 # 调用内层函数，传入不同的add_num
 add(3) #10 + 3 = 13
@@ -113,10 +113,11 @@ def look_news():
     print('查看fy的动态')
 
 # 调用装饰器
-send_msg_func = login_decorator(send_msg)  # login_decorator(send_msg) = wrapper
-send_msg_func()
+send_msg_func = login_decorator(send_msg)  # login_decorator(func = send_msg) >>> return inner = send_msg_func
+send_msg_func() # >>> 变成执行 func = send_msg 的inner函数
 
-login_decorator(send_money)()  # login_decorator(send_money)就是经过send_money包装后的新wrapper！
+login_decorator(send_money)()
+# login_decorator(func = send_msg) >>> return inner >>> 变成执行 func = send_msg 的inner函数
 
 
 # 关键技巧
@@ -131,8 +132,8 @@ def login_test(func):
         print('提出登录') #新功能
     return inner
 
-@login_test # 相当于login_test(send_msg)
-def send_msg():
+@login_test
+def send_msg(): # 相当于执行 func = send_msg 的inner函数
     print('发送信息给fy')
 
 def send_money():
@@ -152,15 +153,15 @@ def login_test(func):
     return inner
 
 @login_test
-def send_msg(name):
+def send_msg(name): # >>> login_test(func = send_msg) >>> return inner >>> 相当于执行 func = send_msg 的inner函数
     print(f'发送信息给{name}')
 
 @login_test
-def send_money(name, money):
+def send_money(name, money): # >>> login_test(func = send_money) >>> return inner >>> 相当于执行 func = send_money 的inner函数
     print(f'转账给给{name},金额{money}')
 
 @login_test
-def look_news (name, news, page = 1, count = 100):
+def look_news (name, news, page = 1, count = 100): # >>> login_test(func = send_money) >>> return inner >>> 相当于执行 func = send_money 的inner函数
     print(f'查看{name}的动态，第{page}页，共{count}条, 内容是{news}')
 
 send_msg ('fy')
